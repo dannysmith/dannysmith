@@ -45,11 +45,11 @@ A specialized schema-aware markdown editor for Astro content collections.
 
 ### Recent Releases
 <!-- releases starts -->
+- [astro-editor v1.2.2](https://github.com/dannysmith/astro-editor/releases/tag/v1.2.2) <small>(Dec 04)</small>
 - [astro-editor v1.2.1](https://github.com/dannysmith/astro-editor/releases/tag/v1.2.1) <small>(Nov 25)</small>
 - [astro-editor v1.2.1-test.1](https://github.com/dannysmith/astro-editor/releases/tag/v1.2.1-test.1) <small>(Nov 25)</small>
 - [astro-editor v1.2.0](https://github.com/dannysmith/astro-editor/releases/tag/v1.2.0) <small>(Nov 23)</small>
 - [astro-editor v1.1.1-test.1](https://github.com/dannysmith/astro-editor/releases/tag/v1.1.1-test.1) <small>(Nov 17)</small>
-- [obsidian-taskdn 0.3.0](https://github.com/dannysmith/obsidian-taskdn/releases/tag/0.3.0) <small>(Nov 16)</small>
 <!-- releases ends -->
 
 </td>
@@ -70,10 +70,10 @@ A specialized schema-aware markdown editor for Astro content collections.
 ### Notes
 <!-- notes starts -->
 - [A better icon for Astro Editor](https://danny.is/notes/better-icon-astro-editor/) <small>(Dec 04)</small>
+- [Markdown images with light and dark variants](https://danny.is/notes/markdown-images-light-dark-variants/) <small>(Dec 04)</small>
 - [Reducing permission prompts in my bash sandbox](https://danny.is/notes/reducing-permission-prompts-bash-sandbox/) <small>(Nov 15)</small>
 - [The State of Context Engineering](https://danny.is/notes/2026-11-05-the-state-of-context-engineering/) <small>(Nov 05)</small>
 - [Better Mobile Navigation on this site](https://danny.is/notes/better-mobile-navigation/) <small>(Oct 23)</small>
-- [Letting Claude write to my daily note](https://danny.is/notes/claude-daily-log/) <small>(Oct 20)</small>
 <!-- notes ends -->
 
 </td>
