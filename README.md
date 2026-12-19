@@ -69,11 +69,11 @@ A specialized schema-aware markdown editor for Astro content collections.
 
 ### Notes
 <!-- notes starts -->
+- [My daily brief has grown into a morning planning skill](https://danny.is/notes/morning-planning-skill/) <small>(Dec 19)</small>
+- [Notebook Navigator for Obsidian](https://danny.is/notes/notebook-navigator-obsidian/) <small>(Dec 19)</small>
 - [A better icon for Astro Editor](https://danny.is/notes/better-icon-astro-editor/) <small>(Dec 04)</small>
 - [Markdown images with light and dark variants](https://danny.is/notes/markdown-images-light-dark-variants/) <small>(Dec 04)</small>
 - [Reducing permission prompts in my bash sandbox](https://danny.is/notes/reducing-permission-prompts-bash-sandbox/) <small>(Nov 15)</small>
-- [The State of Context Engineering](https://danny.is/notes/2026-11-05-the-state-of-context-engineering/) <small>(Nov 05)</small>
-- [Better Mobile Navigation on this site](https://danny.is/notes/better-mobile-navigation/) <small>(Oct 23)</small>
 <!-- notes ends -->
 
 </td>
