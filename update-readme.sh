@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -eo pipefail
 
 # =============================================================================
 # Configuration - Edit these to add/remove sources
@@ -23,7 +23,9 @@ ITEMS_PER_COLUMN=5
 fetch_rss_items() {
   local feed_url="$1"
   local count="$2"
-  local xml=$(curl -s "$feed_url")
+  local xml
+  xml=$(curl -sfL --retry 3 --max-time 30 "$feed_url") || { echo "Failed to fetch $feed_url" >&2; return 1; }
+  echo "$xml" | xmllint --xpath "//item[1]/title/text()" - >/dev/null || { echo "No items in $feed_url" >&2; return 1; }
 
   for i in $(seq 1 "$count"); do
     local title=$(echo "$xml" | xmllint --xpath "//item[$i]/title/text()" - 2>/dev/null) || break
@@ -35,7 +37,7 @@ fetch_rss_items() {
     # Format date as "Mon DD"
     local formatted_date=""
     if [ -n "$pubdate" ]; then
-      formatted_date=$(date -j -f "%a, %d %b %Y %H:%M:%S %Z" "$pubdate" "+%b %d" 2>/dev/null || echo "")
+      formatted_date=$(jq -rn --arg d "$pubdate" '$d | strptime("%a, %d %b %Y %H:%M:%S GMT") | strftime("%b %d")')
     fi
 
     echo "- [${title}](${link})$([ -n "$formatted_date" ] && echo " <small>($formatted_date)</small>")"
@@ -46,8 +48,8 @@ fetch_releases() {
   local temp_file=$(mktemp)
 
   for repo in "${REPOS[@]}"; do
-    gh release list --repo "$repo" --limit 10 --json tagName,publishedAt,name 2>/dev/null | \
-      jq -r --arg repo "$repo" '.[] | "\(.publishedAt)\t\($repo)\t\(.tagName)\t\(.name // .tagName)"' >> "$temp_file"
+    gh release list --repo "$repo" --limit 10 --exclude-pre-releases --exclude-drafts --json tagName,publishedAt,name | \
+      jq -r --arg repo "$repo" '.[] | "\(.publishedAt)\t\($repo)\t\(.tagName)\t\(.name // .tagName)"' >> "$temp_file" || return 1
   done
 
   # Sort by date (newest first), take top N, format as markdown
@@ -57,7 +59,7 @@ fetch_releases() {
     # Construct release URL
     url="https://github.com/${repo}/releases/tag/${tag}"
     # Format date as "Mon DD"
-    formatted_date=$(date -j -f "%Y-%m-%dT%H:%M:%SZ" "$date" "+%b %d" 2>/dev/null || echo "")
+    formatted_date=$(jq -rn --arg d "$date" '$d | fromdate | strftime("%b %d")')
     echo "- [${repo_name} ${tag}](${url})$([ -n "$formatted_date" ] && echo " <small>($formatted_date)</small>")"
   done
 
