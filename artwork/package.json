@@ -1,0 +1,11 @@
+{
+  "name": "readme-artwork",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "bun render.ts"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

@@ -5,10 +5,18 @@ set -eo pipefail
 # Configuration - Edit these to add/remove sources
 # =============================================================================
 
-REPOS=(
-  "dannysmith/taskdn"
-  "dannysmith/astro-editor"
-  "dannysmith/obsidian-taskdn"
+# Projects whose latest release is listed, as "repo|name to show"
+RELEASES_FROM=(
+  "taskdn|Taskdn"
+  "astro-editor|Astro Editor"
+  "obsidian-taskdn|Obsidian Taskdn"
+  "roberts-radio|RadioBar"
+)
+
+# Repos whose star count appears between <!-- stars:repo --> and <!-- /stars --> markers
+STARS_FROM=(
+  "astro-editor"
+  "tauri-template"
 )
 
 ARTICLES_FEED="https://danny.is/rss/articles.xml"
@@ -44,26 +52,28 @@ fetch_rss_items() {
   done
 }
 
+# Lists the latest release of each project, newest first
 fetch_releases() {
+  local entry repo name
+
+  for entry in "${RELEASES_FROM[@]}"; do
+    repo="${entry%%|*}"
+    name="${entry#*|}"
+    gh release list --repo "dannysmith/$repo" --limit 1 --exclude-pre-releases --exclude-drafts --json tagName,publishedAt | \
+      jq -r --arg repo "$repo" --arg name "$name" '.[] |
+        "\(.publishedAt)\t- [\($name) \(.tagName)](https://github.com/dannysmith/\($repo)/releases/tag/\(.tagName)) <small>(\(.publishedAt | fromdate | strftime("%b %d")))</small>"' || return 1
+  done | sort -r | cut -f2-
+}
+
+# Puts a repo's current star count between its markers
+update_stars() {
+  local file="$1"
+  local repo="$2"
+  local count="$3"
   local temp_file=$(mktemp)
 
-  for repo in "${REPOS[@]}"; do
-    gh release list --repo "$repo" --limit 10 --exclude-pre-releases --exclude-drafts --json tagName,publishedAt,name | \
-      jq -r --arg repo "$repo" '.[] | "\(.publishedAt)\t\($repo)\t\(.tagName)\t\(.name // .tagName)"' >> "$temp_file" || return 1
-  done
-
-  # Sort by date (newest first), take top N, format as markdown
-  sort -t$'\t' -k1 -r "$temp_file" | head -n "$ITEMS_PER_COLUMN" | while IFS=$'\t' read -r date repo tag name; do
-    # Extract just repo name from full path
-    repo_name="${repo#*/}"
-    # Construct release URL
-    url="https://github.com/${repo}/releases/tag/${tag}"
-    # Format date as "Mon DD"
-    formatted_date=$(jq -rn --arg d "$date" '$d | fromdate | strftime("%b %d")')
-    echo "- [${repo_name} ${tag}](${url})$([ -n "$formatted_date" ] && echo " <small>($formatted_date)</small>")"
-  done
-
-  rm -f "$temp_file"
+  sed "s|<!-- stars:$repo -->[^<]*<!-- /stars -->|<!-- stars:$repo -->$count<!-- /stars -->|" "$file" > "$temp_file"
+  mv "$temp_file" "$file"
 }
 
 replace_section() {
@@ -108,11 +118,21 @@ ARTICLES=$(fetch_rss_items "$ARTICLES_FEED" "$ITEMS_PER_COLUMN")
 echo "Fetching notes..."
 NOTES=$(fetch_rss_items "$NOTES_FEED" "$ITEMS_PER_COLUMN")
 
+echo "Fetching star counts..."
+STARS=()
+for repo in "${STARS_FROM[@]}"; do
+  STARS+=("$(gh repo view "dannysmith/$repo" --json stargazerCount --jq .stargazerCount)")
+done
+
 echo "Updating README.md..."
 
 # Replace each section
 replace_section "README.md" "releases" "$RELEASES"
 replace_section "README.md" "articles" "$ARTICLES"
 replace_section "README.md" "notes" "$NOTES"
+
+for i in "${!STARS_FROM[@]}"; do
+  update_stars "README.md" "${STARS_FROM[$i]}" "${STARS[$i]}"
+done
 
 echo "Done!"

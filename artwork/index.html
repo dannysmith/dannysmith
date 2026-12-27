@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>README artwork</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg hidden>
+      <path id="blob-a" d="M40 140c-16-44 20-96 62-100s76 30 78 70-30 76-70 78-58-12-70-48z" />
+      <path id="blob-b" d="M48 150c-20-40 8-110 52-118s80 40 76 84-40 70-76 66-40-8-52-32z" />
+    </svg>
+
+    <div class="artwork banner" id="banner">
+      <svg class="blob" viewBox="0 0 200 200" style="left: -130px; bottom: -250px; width: 520px"><use href="#blob-b" fill="var(--peach)" /></svg>
+      <svg class="blob" viewBox="0 0 200 200" style="left: -190px; bottom: -330px; width: 480px"><use href="#blob-a" fill="var(--coral)" /></svg>
+      <h1>Danny Smith</h1>
+      <img class="avatar" src="assets/avatar.webp" alt="" />
+      <p>I make apps, write things <span>&amp;</span> play music</p>
+    </div>
+
+    <div class="artwork card" id="astro-editor" style="--tint: light-dark(#c4e4f2, #364954); --screenshot-width: 1750px">
+      <header><img src="assets/astro-editor-icon.png" alt="" /><h2>Astro Editor</h2></header>
+      <img class="screenshot" data-mode="light" src="assets/astro-editor-light.webp" alt="" />
+      <img class="screenshot" data-mode="dark" src="assets/astro-editor-dark.webp" alt="" />
+    </div>
+
+    <div class="artwork card" id="taskdn" style="--tint: light-dark(#fed9b7, #594a3a)">
+      <header><img src="assets/taskdn-icon.png" alt="" /><h2>Taskdn</h2></header>
+      <img class="screenshot" src="assets/taskdn.webp" alt="" />
+    </div>
+
+    <div class="artwork card" id="tauri-template" style="--tint: light-dark(#e6d7f9, #443f57)">
+      <header><img src="assets/tauri-template-icon.png" alt="" /><h2>Tauri Template</h2></header>
+      <div class="window">
+        <div class="titlebar"><i></i><i></i><i></i><span>preferences.rs</span></div>
+        <pre><b>#[tauri::command]</b>
+<b>#[specta::specta]</b>
+<u>pub fn</u> <s>greet</s>(name: &amp;str) -&gt; Result&lt;String, String&gt; {
+    <em>// Input validation</em>
+    <s>validate_string_input</s>(name, <q>100</q>, <q>"Name"</q>)</pre>
+      </div>
+    </div>
+
+    <div class="artwork card" id="tools" style="--tint: light-dark(#c8eae3, #354c4b)">
+      <svg class="blob" viewBox="0 0 200 200" style="right: -120px; bottom: -200px; width: 440px"><use href="#blob-b" fill="var(--peach)" /></svg>
+      <svg class="blob" viewBox="0 0 200 200" style="right: -170px; bottom: -240px; width: 390px"><use href="#blob-a" fill="var(--coral)" /></svg>
+      <header><span class="emoji">🪛</span><h2>Little tools</h2></header>
+      <div class="address">tools.danny.is</div>
+      <p class="note">one-off web things &amp; mini-sites</p>
+    </div>
+  </body>
+</html>
