@@ -94,8 +94,8 @@ There's more on [the making page](https://danny.is/making) of my website.
 
 ### Recent Releases
 <!-- releases starts -->
+- [Astro Editor v1.2.3](https://github.com/dannysmith/astro-editor/releases/tag/v1.2.3) <small>(Dec 28)</small>
 - [Obsidian Taskdn 0.3.1](https://github.com/dannysmith/obsidian-taskdn/releases/tag/0.3.1) <small>(Dec 20)</small>
-- [Astro Editor v1.2.2](https://github.com/dannysmith/astro-editor/releases/tag/v1.2.2) <small>(Dec 04)</small>
 - [RadioBar v2.0.0](https://github.com/dannysmith/roberts-radio/releases/tag/v2.0.0) <small>(Nov 23)</small>
 - [Taskdn tdn-cli-v1.0.2](https://github.com/dannysmith/taskdn/releases/tag/tdn-cli-v1.0.2) <small>(Nov 15)</small>
 <!-- releases ends -->
