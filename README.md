@@ -17,7 +17,7 @@ I write on [my website](https://danny.is/), collect [useful tools for teams](htt
 </picture>
 </a>
 <br><br>
-<strong><a href="https://github.com/dannysmith/astro-editor">Astro Editor</a></strong> · ⭐ <!-- stars:astro-editor -->515<!-- /stars -->
+<strong><a href="https://github.com/dannysmith/astro-editor">Astro Editor</a></strong> · ⭐ <!-- stars:astro-editor -->514<!-- /stars -->
 <br>
 A native markdown editor for Astro content collections. It turns your schemas into forms, checks your spelling and style, and handles Git.
 </td>
@@ -43,7 +43,7 @@ A task manager which keeps everything in plain markdown files. Includes a Mac ap
 </picture>
 </a>
 <br><br>
-<strong><a href="https://github.com/dannysmith/tauri-template">Tauri Template</a></strong> · ⭐ <!-- stars:tauri-template -->329<!-- /stars -->
+<strong><a href="https://github.com/dannysmith/tauri-template">Tauri Template</a></strong> · ⭐ <!-- stars:tauri-template -->327<!-- /stars -->
 <br>
 A starting point for desktop apps built with Tauri, React and TypeScript, set up to work well with AI coding agents.
 </td>
